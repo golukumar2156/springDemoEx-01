@@ -1,5 +1,7 @@
 package in.scalive.repo.serv;
 
+import java.util.List;
+
 import in.scalive.model.Student;
 
 public interface StudentService {
@@ -7,5 +9,5 @@ public interface StudentService {
 	Student saveStudent(Student s);
 	Student updatestudent(Student s,int roll);
 	String delete(int roll);
-
+	List<Student> getStudentsBySchool(String school);
 }

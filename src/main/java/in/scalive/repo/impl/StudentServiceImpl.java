@@ -1,5 +1,7 @@
 package in.scalive.repo.impl;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import in.scalive.model.Student;
@@ -44,6 +46,11 @@ public class StudentServiceImpl implements StudentService {
 	    studentRepopsitory.delete(student);
 	    return "Student deleted successfully!";
 	}
+	
+	  @Override
+	    public List<Student> getStudentsBySchool(String school) {
+	        return studentRepopsitory.findBySchoolIgnoreCase(school);
+	    }
 
 
 }

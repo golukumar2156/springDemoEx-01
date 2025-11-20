@@ -1,5 +1,7 @@
 package in.scalive.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -46,6 +48,11 @@ public class STudentController {
         String string= studentServiceImpl.delete(roll);
          return ResponseEntity.ok(string);
      }
+     @GetMapping("/school/{name}")
+     public List<Student> getBySchool(@PathVariable String name){
+         return studentServiceImpl.getStudentsBySchool(name);
+     }
+
      
      
 }
